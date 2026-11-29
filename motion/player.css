@@ -94,7 +94,25 @@ dialog.ms-dialog {
   padding: calc(13mm * var(--ms-text-scale)) calc(17mm * var(--ms-text-scale))
     calc(11mm * var(--ms-text-scale));
 }
+.ms-canvas > .page[data-ms-font-size][data-ms-compact]:not(.cover-page) {
+  padding: calc(10mm * var(--ms-text-scale)) calc(11mm * var(--ms-text-scale))
+    calc(8mm * var(--ms-text-scale));
+}
 .ms-canvas > .page.cover-page[data-ms-font-size] { padding: 0; }
+.ms-canvas > .page[data-ms-font-size] .page-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+.ms-canvas > .page[data-ms-font-size][data-ms-compact] .page-header { gap: 5px; }
+.ms-canvas > .page[data-ms-font-size] .header-left { min-width: 0; gap: 8px; }
+.ms-canvas > .page[data-ms-font-size] .sec-tag { flex: 0 0 auto; }
+.ms-canvas > .page[data-ms-font-size] .page-title {
+  min-width: 0;
+  white-space: nowrap;
+}
+.ms-canvas > .page[data-ms-font-size] .page-meta { white-space: nowrap; }
 .ms-canvas > .page[data-ms-font-size="small"] .page-title,
 .ms-canvas > .page[data-ms-font-size="small"] .cover-title { font-size: calc(28pt * var(--ms-text-scale)) !important; }
 .ms-canvas > .page[data-ms-font-size="standard"] .page-title,
@@ -118,9 +136,36 @@ dialog.ms-dialog {
   word-break: normal;
   line-break: strict;
 }
+.ms-canvas > .page[data-ms-font-size] .page-body table.exec td.num {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.ms-canvas > .page[data-ms-font-size="small"][data-section="10 / VARIABLE P&L"] .page-body table.exec :is(td, th) { font-size: calc(12pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"][data-section="10 / VARIABLE P&L"] .page-body table.exec :is(td, th) { font-size: calc(14pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"][data-section="10 / VARIABLE P&L"] .page-body table.exec :is(td, th) { font-size: calc(16pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="small"][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec :is(td, th) { font-size: calc(10.5pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec :is(td, th) { font-size: calc(12pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec :is(td, th) { font-size: calc(13.5pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec col:first-child { width: 36% !important; }
+.ms-canvas > .page[data-ms-font-size][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec col:nth-child(2n) { width: 10% !important; }
+.ms-canvas > .page[data-ms-font-size][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec col:nth-child(2n + 3) { width: 6% !important; }
+.ms-canvas > .page[data-ms-font-size][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec :is(td, th) {
+  padding: calc(2.5px * var(--ms-text-scale)) calc(4px * var(--ms-text-scale)) !important;
+  line-height: 1.05 !important;
+}
+.ms-canvas > .page[data-ms-font-size="small"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td, th) { font-size: calc(12pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td, th) { font-size: calc(14pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td, th) { font-size: calc(16pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="small"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td.item-cell, td:nth-child(2)) { font-size: calc(10.5pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td.item-cell, td:nth-child(2)) { font-size: calc(12pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td.item-cell, td:nth-child(2)) { font-size: calc(13.5pt * var(--ms-text-scale)) !important; }
 .ms-canvas > .page[data-ms-font-size] .page-body table.exec th,
 .ms-canvas > .page[data-ms-font-size] .page-body table.exec td {
   padding: calc(5px * var(--ms-text-scale)) calc(6px * var(--ms-text-scale)) !important;
+}
+.ms-canvas > .page[data-ms-font-size][data-ms-compact] .page-body table.exec :is(th, td) {
+  padding: calc(3px * var(--ms-text-scale)) calc(3px * var(--ms-text-scale)) !important;
 }
 .ms-canvas > .page[data-ms-overflow] .page-body { overflow: auto !important; }
 .ms-canvas > .page[data-ms-font-size="small"] .page-body table.exec th { font-size: calc(16pt * var(--ms-text-scale)) !important; }
@@ -138,6 +183,16 @@ dialog.ms-dialog {
 .ms-canvas > .page[data-ms-font-size="small"] :is(.page-meta, .sec-tag, .page-footer) { font-size: calc(14pt * var(--ms-text-scale)) !important; }
 .ms-canvas > .page[data-ms-font-size="standard"] :is(.page-meta, .sec-tag, .page-footer) { font-size: calc(15pt * var(--ms-text-scale)) !important; }
 .ms-canvas > .page[data-ms-font-size="large"] :is(.page-meta, .sec-tag, .page-footer) { font-size: calc(16pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="small"] .page-header .page-title { font-size: calc(13pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"] .page-header .page-title { font-size: calc(14.5pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"] .page-header .page-title { font-size: calc(16pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size] .page-header .page-meta { font-size: calc(8.5pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="small"][data-section="07 / CROSS SWOT"] .panel-head { font-size: calc(11.5pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"][data-section="07 / CROSS SWOT"] .panel-head { font-size: calc(12.5pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"][data-section="07 / CROSS SWOT"] .panel-head { font-size: calc(13.5pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="small"][data-section="07 / CROSS SWOT"] .panel-body { font-size: calc(12pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"][data-section="07 / CROSS SWOT"] .panel-body { font-size: calc(13pt * var(--ms-text-scale)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"][data-section="07 / CROSS SWOT"] .panel-body { font-size: calc(14pt * var(--ms-text-scale)) !important; }
 .ms-canvas [data-ms-pending] { visibility: hidden !important; }
 @media print {
   .ms-player, .ms-dialog[open] { display: none !important; }

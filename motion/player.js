@@ -126,7 +126,11 @@
       for (const body of page.querySelectorAll('table.exec tbody')) {
         const rows = [...body.rows];
         rows.forEach((row, index) => {
-          if (row.textContent.trim() || row.querySelector('img, svg, canvas')) return;
+          const hasMeaningfulText = [...row.cells].some((cell) => {
+            const text = cell.textContent.trim();
+            return text && !/^[—–−-]+$/.test(text);
+          });
+          if (hasMeaningfulText || row.querySelector('img, svg, canvas')) return;
           if ([...row.cells].some((cell) => cell.rowSpan > 1)) return;
           const coveredByEarlierRow = rows.slice(0, index).some((prior, priorIndex) =>
             [...prior.cells].some((cell) => cell.rowSpan > index - priorIndex),
@@ -217,21 +221,46 @@
       );
     }
 
+    function prepareCompactLayout(page) {
+      page.dataset.msCompact = 'true';
+    }
+
     function fitPageContent(page) {
       if (!page.dataset.msFontSize) return 1;
-      const minimum = 0.5;
-      let scale = 1;
-      while (true) {
-        page.style.setProperty('--ms-text-scale', String(scale));
-        if (pageFits(page)) {
-          delete page.dataset.msOverflow;
-          return scale;
-        }
-        if (scale <= minimum) break;
-        scale = Math.max(minimum, Number((scale - 0.04).toFixed(2)));
+      const minimum = 0.7;
+      page.style.setProperty('--ms-text-scale', '1');
+      if (pageFits(page)) {
+        delete page.dataset.msCompact;
+        delete page.dataset.msOverflow;
+        return 1;
       }
-      page.dataset.msOverflow = 'true';
-      return minimum;
+
+      // First reclaim layout space. Only shrink type after the compact layout is applied.
+      prepareCompactLayout(page);
+      if (pageFits(page)) {
+        delete page.dataset.msOverflow;
+        return 1;
+      }
+
+      page.style.setProperty('--ms-text-scale', String(minimum));
+      if (!pageFits(page)) {
+        page.dataset.msOverflow = 'true';
+        return minimum;
+      }
+
+      // Find the largest fitting size at 1% precision instead of stepping down by 4%.
+      let low = minimum;
+      let high = 1;
+      for (let attempt = 0; attempt < 7; attempt++) {
+        const candidate = Math.round(((low + high) / 2) * 100) / 100;
+        if (candidate <= low || candidate >= high) break;
+        page.style.setProperty('--ms-text-scale', String(candidate));
+        if (pageFits(page)) low = candidate;
+        else high = candidate;
+      }
+      page.style.setProperty('--ms-text-scale', String(low));
+      delete page.dataset.msOverflow;
+      return low;
     }
 
     function state() {
@@ -320,7 +349,7 @@
       const textScale = fitPageContent(slide);
       fitStatus.textContent = !slide.dataset.msFontSize
         ? ''
-        : `${slide.dataset.msOverflow ? 'スクロール表示' : '自動調整'} ${Math.round(textScale * 100)}%`;
+        : `${slide.dataset.msOverflow ? '要調整・スクロール' : '自動調整'} ${Math.round(textScale * 100)}%`;
       stage.setAttribute('aria-label', slides[index].title);
       current = index;
       gates = [...slide.querySelectorAll('[data-ms-step]')].filter(stepOf).map(node => [node, node.inert]);

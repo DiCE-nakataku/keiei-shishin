@@ -1413,6 +1413,8 @@ test('16:9 presentation keeps the source page count and fits each page to the se
   assert.match(motionPlayerSource, /文字サイズ：小[\s\S]*文字サイズ：標準[\s\S]*文字サイズ：大/);
   assert.match(motionPlayerSource, /return sourceSlides\.map\(/);
   assert.match(motionPlayerSource, /function removeBlankPresentationRows\(page\)/);
+  assert.match(motionPlayerSource, /const hasMeaningfulText = \[\.\.\.row\.cells\]\.some/);
+  assert.match(motionPlayerSource, /!\/\^\[—–−-\]\+\$\/\.test\(text\)/);
   assert.match(motionPlayerSource, /function fitPageContent\(page\)/);
   assert.match(motionPlayerSource, /element\.scrollHeight <= element\.clientHeight \+ 2/);
   assert.match(motionPlayerSource, /--ms-text-scale/);
@@ -1422,6 +1424,16 @@ test('16:9 presentation keeps the source page count and fits each page to the se
   assert.match(motionPlayerStyles, /font-size: calc\(30pt \* var\(--ms-text-scale\)\)/);
   assert.match(motionPlayerStyles, /font-size: calc\(32pt \* var\(--ms-text-scale\)\)/);
   assert.match(motionPlayerStyles, /\.ms-canvas > \.page\.cover-page\[data-ms-font-size\]\s*\{\s*padding: 0;\s*\}/);
+  assert.match(motionPlayerStyles, /\.ms-canvas > \.page\[data-ms-font-size\] \.page-title\s*\{[^}]*white-space: nowrap/s);
+  assert.match(motionPlayerStyles, /\.ms-canvas > \.page\[data-ms-font-size\] \.page-body table\.exec td\.num\s*\{[^}]*white-space: nowrap/s);
+  assert.match(motionPlayerStyles, /data-section="10 \/ VARIABLE P&L"[^}]*font-size: calc\(14pt/);
+  assert.match(motionPlayerStyles, /data-section="12 \/ MID-TERM FINANCIAL PLAN"[^}]*font-size: calc\(12pt/);
+  assert.match(motionPlayerStyles, /data-section="12 \/ MID-TERM FINANCIAL PLAN"[^}]*col:first-child \{ width: 36%/);
+  assert.match(motionPlayerStyles, /data-section="12 \/ MID-TERM FINANCIAL PLAN"[^}]*col:nth-child\(2n \+ 3\) \{ width: 6%/);
+  assert.match(motionPlayerStyles, /data-section="12 \/ MID-TERM FINANCIAL PLAN"[^}]*line-height: 1\.05/s);
+  assert.match(motionPlayerStyles, /data-section="15 \/ SALES PLAN"[^}]*font-size: calc\(14pt/);
+  assert.match(motionPlayerStyles, /data-section="15 \/ SALES PLAN"[^}]*font-size: calc\(12pt/);
+  assert.match(motionPlayerStyles, /data-section="07 \/ CROSS SWOT"\] \.panel-body \{ font-size: calc\(13pt/);
   assert.match(motionPlayerStyles, /font-size: calc\(18pt \* var\(--ms-text-scale\)\)/);
   assert.match(motionPlayerStyles, /font-size: calc\(19pt \* var\(--ms-text-scale\)\)/);
   assert.match(motionPlayerStyles, /font-size: calc\(20pt \* var\(--ms-text-scale\)\)/);
@@ -1893,5 +1905,5 @@ test('action plan legend and versioned assets use the revised PDCA symbols', () 
   assert.match(html, /styles\.css\?v=1\.4\.7/);
   assert.match(stylesheet, /\.gantt-dot\s*\{[^}]*width:\s*10px[^}]*font-size:\s*5\.5pt/s);
   assert.match(stylesheet, /\.gantt-star\s*\{[^}]*font-size:\s*10pt/s);
-  assert.match(html, /v1\.6\.2 · 更新日 2026-11-29/);
+  assert.match(html, /v1\.6\.5 · 更新日 2026-11-29/);
 });
