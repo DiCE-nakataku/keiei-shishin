@@ -166,7 +166,7 @@ test('landing page keeps the template and full sample bundle downloads', () => {
 });
 
 test('external stylesheet keeps screen and print page layout rules', () => {
-  assert.match(html, /<link rel="stylesheet" href="\.\/styles\.css\?v=1\.4\.7">/);
+  assert.match(html, /<link rel="stylesheet" href="\.\/styles\.css\?v=1\.4\.8">/);
   assert.doesNotMatch(html, /<style>/);
   assert.match(stylesheet, /@page\s*\{[^}]*size:\s*A4\s+landscape/is);
   assert.match(stylesheet, /@media print/);
@@ -1420,9 +1420,9 @@ test('16:9 presentation keeps the source page count and fits each page to the se
   assert.match(motionPlayerSource, /--ms-text-scale/);
   assert.match(motionPlayerSource, /page\.dataset\.msOverflow = 'true'/);
   assert.doesNotMatch(motionPlayerSource, /rowLimitBySize|function splitRows/);
-  assert.match(motionPlayerStyles, /font-size: calc\(28pt \* var\(--ms-text-scale\)\)/);
-  assert.match(motionPlayerStyles, /font-size: calc\(30pt \* var\(--ms-text-scale\)\)/);
-  assert.match(motionPlayerStyles, /font-size: calc\(32pt \* var\(--ms-text-scale\)\)/);
+  assert.match(motionPlayerStyles, /font-size: calc\(28pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\)\)/);
+  assert.match(motionPlayerStyles, /font-size: calc\(30pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\)\)/);
+  assert.match(motionPlayerStyles, /font-size: calc\(32pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\)\)/);
   assert.match(motionPlayerStyles, /\.ms-canvas > \.page\.cover-page\[data-ms-font-size\]\s*\{\s*padding: 0;\s*\}/);
   assert.match(motionPlayerStyles, /\.ms-canvas > \.page\[data-ms-font-size\] \.page-title\s*\{[^}]*white-space: nowrap/s);
   assert.match(motionPlayerStyles, /\.ms-canvas > \.page\[data-ms-font-size\] \.page-body table\.exec td\.num\s*\{[^}]*white-space: nowrap/s);
@@ -1434,9 +1434,9 @@ test('16:9 presentation keeps the source page count and fits each page to the se
   assert.match(motionPlayerStyles, /data-section="15 \/ SALES PLAN"[^}]*font-size: calc\(14pt/);
   assert.match(motionPlayerStyles, /data-section="15 \/ SALES PLAN"[^}]*font-size: calc\(12pt/);
   assert.match(motionPlayerStyles, /data-section="07 \/ CROSS SWOT"\] \.panel-body \{ font-size: calc\(13pt/);
-  assert.match(motionPlayerStyles, /font-size: calc\(18pt \* var\(--ms-text-scale\)\)/);
-  assert.match(motionPlayerStyles, /font-size: calc\(19pt \* var\(--ms-text-scale\)\)/);
-  assert.match(motionPlayerStyles, /font-size: calc\(20pt \* var\(--ms-text-scale\)\)/);
+  assert.match(motionPlayerStyles, /font-size: calc\(18pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\)\)/);
+  assert.match(motionPlayerStyles, /font-size: calc\(19pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\)\)/);
+  assert.match(motionPlayerStyles, /font-size: calc\(20pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\)\)/);
 });
 
 test('cover and vision renderers preserve logo and image layout variants', () => {
@@ -1901,9 +1901,9 @@ test('action plan legend and versioned assets use the revised PDCA symbols', () 
   assert.match(planning, /gantt-star gantt-star-legend">★<\/span> 改善（A）/);
   assert.match(fs.readFileSync(path.join(root, 'src/cell-formatting.js'), 'utf8'), /text\.startsWith\('⭐'\).*text\.startsWith\('★'\)/s);
   assert.match(html, /page-planning\.js\?v=1\.4\.6/);
-  assert.match(html, /appearance-adjustments\.js\?v=1\.5\.0/);
-  assert.match(html, /styles\.css\?v=1\.4\.7/);
+  assert.match(html, /appearance-adjustments\.js\?v=1\.5\.1/);
+  assert.match(html, /styles\.css\?v=1\.4\.8/);
   assert.match(stylesheet, /\.gantt-dot\s*\{[^}]*width:\s*10px[^}]*font-size:\s*5\.5pt/s);
   assert.match(stylesheet, /\.gantt-star\s*\{[^}]*font-size:\s*10pt/s);
-  assert.match(html, /v1\.6\.5 · 更新日 2026-11-29/);
+  assert.match(html, /v1\.6\.6 · 更新日 2026-11-29/);
 });

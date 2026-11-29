@@ -4,6 +4,7 @@
   const state = global.workbookState;
   let selectedTarget = null;
   let selectedTextCanBreak = false;
+  let presentationOnApply = null;
   let editing = false;
 
   function stableKey(...parts) {
@@ -38,10 +39,20 @@
       }
       const title = page.querySelector('.page-title');
       if (title) title.dataset.appearanceKey = stableKey(section, 'title');
-      const table = page.querySelector('.page-body table.exec');
-      if (table) {
+      const tables = [...page.querySelectorAll('.page-body table.exec')];
+      tables.forEach((table, tableIndex) => {
         const rows = [...table.querySelectorAll('tbody tr')];
         const hasCategory = rows.some((row) => row.cells[0]?.classList.contains('cat-cell'));
+        const tableKey = stableKey(section, `table-${tableIndex}`);
+        table.querySelectorAll('thead tr').forEach((row) => {
+          [...row.cells].forEach((cell, index) => {
+            cell.dataset.appearanceKey = stableKey(section, `table-${tableIndex}`, `header-${index}`);
+            if (cell.colSpan === 1) {
+              cell.dataset.appearanceColumn = stableKey(tableKey, `column-${index}`);
+              cell.dataset.appearanceColumnIndex = String(index);
+            }
+          });
+        });
         for (const row of rows) {
           const firstDataCell =
             row.cells[hasCategory ? (row.cells[0]?.classList.contains('cat-cell') ? 1 : 0) : 0];
@@ -56,6 +67,10 @@
           const missingCategoryCell = hasCategory && !hasCategoryCell;
           [...row.cells].forEach((cell, index) => {
             const column = index + (missingCategoryCell ? 1 : 0);
+            if (cell.colSpan === 1) {
+              cell.dataset.appearanceColumn = stableKey(tableKey, `column-${column}`);
+              cell.dataset.appearanceColumnIndex = String(column);
+            }
             cell.dataset.appearanceKey = stableKey(
               section,
               `row-${rowLabel}-${duplicateNumber}`,
@@ -65,7 +80,26 @@
             cell.dataset.appearanceBox = row.dataset.appearanceBox;
           });
         }
-      }
+        const firstRow = rows[0] || table.querySelector('thead tr');
+        const columnCount = firstRow
+          ? [...firstRow.cells].reduce((total, cell) => total + Math.max(1, cell.colSpan), 0)
+          : 0;
+        let colgroup = table.querySelector('colgroup');
+        if (!colgroup && columnCount) {
+          colgroup = global.document.createElement('colgroup');
+          for (let index = 0; index < columnCount; index++) {
+            colgroup.append(global.document.createElement('col'));
+          }
+          table.prepend(colgroup);
+        }
+        [...(colgroup?.children || [])].forEach((column, index) => {
+          column.dataset.appearanceColumn = stableKey(tableKey, `column-${index}`);
+          column.dataset.appearanceColumnIndex = String(index);
+          if (!column.dataset.appearanceBaseWidth) {
+            column.dataset.appearanceBaseWidth = column.style.width || '';
+          }
+        });
+      });
 
       const body = page.querySelector('.page-body') || page;
       body.querySelectorAll('.panel-card, .hero-quote').forEach((box) => {
@@ -98,6 +132,12 @@
         (element) => element.dataset.appearanceKey === key,
       );
     }
+    if (scope === 'column') {
+      return [...container.querySelectorAll('[data-appearance-column]')].filter(
+        (element) =>
+          element.matches('td, th') && element.dataset.appearanceColumn === key,
+      );
+    }
     const attribute = scope === 'row' ? 'appearanceRow' : 'appearanceBox';
     return [
       ...container.querySelectorAll(
@@ -106,12 +146,37 @@
     ].filter((element) => element.dataset[attribute] === key);
   }
 
+  function applyColumnWidth(container, key, width) {
+    if (!container || !key) return;
+    for (const column of container.querySelectorAll('col[data-appearance-column]')) {
+      if (column.dataset.appearanceColumn !== key) continue;
+      if (Number.isFinite(width)) column.style.width = `${width}%`;
+      else column.style.width = column.dataset.appearanceBaseWidth || '';
+    }
+  }
+
+  function currentColumnWidth(target) {
+    const table = target.closest('table');
+    const index = Number(target.dataset.appearanceColumnIndex);
+    const column = Number.isInteger(index) ? table?.querySelectorAll('col')[index] : null;
+    if (!column || !table) return 20;
+    const percent = Number.parseFloat(column.style.width);
+    if (column.style.width.endsWith('%') && Number.isFinite(percent)) {
+      return Math.max(3, Math.min(80, Math.round(percent)));
+    }
+    const tableWidth = table.getBoundingClientRect().width;
+    const width = column.getBoundingClientRect().width;
+    return tableWidth ? Math.max(3, Math.min(80, Math.round((width / tableWidth) * 100))) : 20;
+  }
+
   function applySize(element, size) {
     if (!element.dataset.baseFontSize) {
       element.dataset.baseFontSize = String(global.getComputedStyle(element).fontSize);
     }
     const base = Number.parseFloat(element.dataset.baseFontSize);
     element.style.fontSize = `${base * (factors[size] || 1)}px`;
+    element.dataset.appearanceSize = size;
+    element.style.setProperty('--ms-appearance-scale', String(factors[size] || 1));
   }
 
   function motionTargetsFor(key, scope, container) {
@@ -189,6 +254,7 @@
           }
         }
       }
+      if (settings.scope === 'column') applyColumnWidth(container, key, settings.columnWidth);
       for (const element of motionTargetsFor(key, settings.scope || 'block', container)) {
         applyMotion(element, settings.motion || 'auto');
       }
@@ -227,8 +293,11 @@
 
   function clearAppearanceSettings(scopeKey, scope) {
     delete state.appearanceSettings[scopeKey];
-    for (const element of targetsFor(scopeKey, scope)) {
+    const container = global.document.getElementById('pagesContainer');
+    for (const element of targetsFor(scopeKey, scope, container)) {
       element.style.fontSize = '';
+      element.style.removeProperty('--ms-appearance-scale');
+      delete element.dataset.appearanceSize;
       delete element.dataset.baseFontSize;
       const key = element.dataset.appearanceKey;
       const previous = state.appearanceSettings[key];
@@ -236,7 +305,8 @@
         element.textContent = previous.sourceText;
       }
     }
-    applyAppearanceSettings(global.document.getElementById('pagesContainer'));
+    if (scope === 'column') applyColumnWidth(container, scopeKey, null);
+    applyAppearanceSettings(container);
     global.markWorkFileDirty?.();
     if (!global.markWorkFileDirty) state.workFileDirty = true;
   }
@@ -262,19 +332,23 @@
     );
   }
 
-  function openDialog(target) {
+  function openDialog(target, onApplied = null) {
     selectedTarget = target;
+    presentationOnApply = onApplied;
     const dialog = global.document.getElementById('appearanceDialog');
     const canChangeBreaks = canEditTextBlock(target);
     selectedTextCanBreak = canChangeBreaks;
     const rowOption = global.document.querySelector('#appearanceScope option[value="row"]');
     const boxOption = global.document.querySelector('#appearanceScope option[value="box"]');
+    const columnOption = global.document.querySelector('#appearanceScope option[value="column"]');
     rowOption.hidden = !target.dataset.appearanceRow;
     boxOption.hidden = !target.dataset.appearanceBox;
+    columnOption.hidden = !target.dataset.appearanceColumn;
     const candidates = [
       ['block', target.dataset.appearanceKey],
       ['row', target.dataset.appearanceRow],
       ['box', target.dataset.appearanceBox],
+      ['column', target.dataset.appearanceColumn],
     ];
     const saved = candidates
       .map(([savedScope, key]) => ({
@@ -286,9 +360,17 @@
     global.document.getElementById('appearanceScope').value = existing.scope || 'block';
     global.document.getElementById('appearanceSize').value = existing.size || 'standard';
     global.document.getElementById('appearanceMotion').value = existing.motion || 'auto';
+    const columnWidth = global.document.getElementById('appearanceColumnWidth');
+    columnWidth.value = String(existing.columnWidth ?? currentColumnWidth(target));
+    global.document.getElementById('appearanceColumnWidthValue').value = `${columnWidth.value}%`;
+    const widthVisible = global.document.getElementById('appearanceScope').value === 'column';
+    global.document.getElementById('appearanceColumnWidthLabel').hidden =
+      !widthVisible || !target.dataset.appearanceColumn;
+    global.document.getElementById('appearanceColumnWidthControl').hidden =
+      !widthVisible || !target.dataset.appearanceColumn;
     const textInput = global.document.getElementById('appearanceText');
     textInput.value = canChangeBreaks ? target.innerText.replace(/\r/g, '') : '';
-    textInput.disabled = !canChangeBreaks;
+    textInput.disabled = !canChangeBreaks || (existing.scope || 'block') !== 'block';
     global.document.getElementById('appearanceBlockDescription').textContent =
       target.closest('.page')?.dataset.title || '選択したブロック';
     const error = global.document.getElementById('appearanceError');
@@ -325,6 +407,12 @@
   global.document.getElementById('appearanceScope')?.addEventListener('change', (event) => {
     global.document.getElementById('appearanceText').disabled =
       !selectedTextCanBreak || event.currentTarget.value !== 'block';
+    const showWidth = event.currentTarget.value === 'column' && selectedTarget?.dataset.appearanceColumn;
+    global.document.getElementById('appearanceColumnWidthLabel').hidden = !showWidth;
+    global.document.getElementById('appearanceColumnWidthControl').hidden = !showWidth;
+  });
+  global.document.getElementById('appearanceColumnWidth')?.addEventListener('input', (event) => {
+    global.document.getElementById('appearanceColumnWidthValue').value = `${event.currentTarget.value}%`;
   });
   global.document.getElementById('pagesContainer')?.addEventListener('click', (event) => {
     if (!editing) return;
@@ -342,14 +430,17 @@
   });
   global.document.getElementById('appearanceDialog')?.addEventListener('close', () => {
     if (editing) selectedTarget?.focus();
+    presentationOnApply = null;
   });
   global.document.getElementById('applyAppearanceButton')?.addEventListener('click', () => {
     if (!selectedTarget) return;
     const scope = global.document.getElementById('appearanceScope').value;
-    const scopeKey =
-      scope === 'block'
-        ? selectedTarget.dataset.appearanceKey
-        : selectedTarget.dataset[scope === 'row' ? 'appearanceRow' : 'appearanceBox'];
+    const scopeKey = {
+      block: selectedTarget.dataset.appearanceKey,
+      row: selectedTarget.dataset.appearanceRow,
+      box: selectedTarget.dataset.appearanceBox,
+      column: selectedTarget.dataset.appearanceColumn,
+    }[scope];
     const size = global.document.getElementById('appearanceSize').value;
     const motion = global.document.getElementById('appearanceMotion').value;
     const textarea = global.document.getElementById('appearanceText');
@@ -362,6 +453,9 @@
       return;
     }
     const settings = { scope, size, motion };
+    if (scope === 'column') {
+      settings.columnWidth = Number(global.document.getElementById('appearanceColumnWidth').value);
+    }
     const previous = state.appearanceSettings[scopeKey];
     if (
       scope === 'block' &&
@@ -387,17 +481,25 @@
     applyAppearanceSettings(global.document.getElementById('pagesContainer'));
     global.markWorkFileDirty?.();
     if (!global.markWorkFileDirty) state.workFileDirty = true;
+    const onApplied = presentationOnApply;
+    presentationOnApply = null;
     global.document.getElementById('appearanceDialog').close();
+    onApplied?.();
   });
   global.document.getElementById('resetAppearanceButton')?.addEventListener('click', () => {
     if (!selectedTarget) return;
     const scope = global.document.getElementById('appearanceScope').value;
-    const key =
-      scope === 'block'
-        ? selectedTarget.dataset.appearanceKey
-        : selectedTarget.dataset[scope === 'row' ? 'appearanceRow' : 'appearanceBox'];
+    const key = {
+      block: selectedTarget.dataset.appearanceKey,
+      row: selectedTarget.dataset.appearanceRow,
+      box: selectedTarget.dataset.appearanceBox,
+      column: selectedTarget.dataset.appearanceColumn,
+    }[scope];
+    const onApplied = presentationOnApply;
+    presentationOnApply = null;
     clearAppearanceSettings(key, scope);
     global.document.getElementById('appearanceDialog').close();
+    onApplied?.();
   });
   global.document.getElementById('resetAllAppearanceButton')?.addEventListener('click', () => {
     if (!global.confirm('このブックの見た目調整をすべて標準に戻しますか？')) return;
@@ -405,7 +507,12 @@
     state.appearanceSettings = {};
     for (const element of global.document.querySelectorAll('[data-base-font-size]')) {
       element.style.fontSize = '';
+      element.style.removeProperty('--ms-appearance-scale');
+      delete element.dataset.appearanceSize;
       delete element.dataset.baseFontSize;
+    }
+    for (const column of global.document.querySelectorAll('col[data-appearance-column]')) {
+      column.style.width = column.dataset.appearanceBaseWidth || '';
     }
     for (const element of global.document.querySelectorAll('[data-appearance-key]')) {
       const key = element.dataset.appearanceKey;
@@ -417,6 +524,7 @@
     global.applyAppearanceSettings(global.document.getElementById('pagesContainer'));
     global.markWorkFileDirty?.();
     if (!global.markWorkFileDirty) state.workFileDirty = true;
+    presentationOnApply?.();
   });
 
   global.assignAppearanceBlockIds = assignAppearanceBlockIds;
@@ -425,5 +533,6 @@
   global.renderAppearanceTransferNotice = renderTransferNotice;
   global.clearAppearanceSettings = clearAppearanceSettings;
   global.canEditAppearanceText = canEditTextBlock;
+  global.openPresentationAppearanceDialog = (target, onApplied) => openDialog(target, onApplied);
   global.setAppearanceEditing = activateMode;
 })(window);

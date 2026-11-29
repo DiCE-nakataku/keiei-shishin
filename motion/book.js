@@ -26,6 +26,9 @@
       slides, width, height, transition: 'S08', focus: true,
       manualSteps: true,
       onClose: () => dialog.close(),
+      onEdit: window.openPresentationAppearanceDialog
+        ? (target, onApplied) => window.openPresentationAppearanceDialog(target, onApplied)
+        : undefined,
       configure(slide) {
         const heading = slide.querySelector('.page-title, .cover-title');
         if (heading) {

@@ -125,13 +125,21 @@
             key.length <= 300 &&
             value &&
             typeof value === 'object' &&
-            ['block', 'row', 'box'].includes(value.scope) &&
+            ['block', 'row', 'box', 'column'].includes(value.scope) &&
             ['small', 'standard', 'large'].includes(value.size),
         )
         .map(([key, value]) => {
           const clean = { scope: value.scope, size: value.size };
           if (['auto', 'fade', 'rise', 'none'].includes(value.motion)) {
             clean.motion = value.motion;
+          }
+          if (
+            value.scope === 'column' &&
+            Number.isFinite(value.columnWidth) &&
+            value.columnWidth >= 3 &&
+            value.columnWidth <= 80
+          ) {
+            clean.columnWidth = value.columnWidth;
           }
           if (
             Array.isArray(value.lineBreaks) &&

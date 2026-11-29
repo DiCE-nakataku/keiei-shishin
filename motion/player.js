@@ -46,7 +46,7 @@
 
   function mount(host, {
     slides, title = '発表モード', width, height, transition = 'S01', onClose,
-    configure, onChange, focus = false, demoTiming = false, manualSteps = false,
+    configure, onChange, onEdit, focus = false, demoTiming = false, manualSteps = false,
   }) {
     if (!slides.length || width <= 0 || height <= 0) return null;
     const root = document.createElement('div');
@@ -70,6 +70,7 @@
           <option value="slow">表示速度：遅い</option>
           <option value="off">演出：OFF</option>
         </select>
+        <button type="button" class="ms-edit-toggle" aria-pressed="false" hidden>このページを調整</button>
         <button type="button" class="ms-replay">このページを再生</button>
         <button type="button" class="ms-menu-toggle" aria-pressed="false">メニューを隠す</button>
         <button type="button" class="ms-full">全画面</button>
@@ -102,6 +103,7 @@
     const level = find('.ms-level');
     const full = find('.ms-full');
     const menuToggle = find('.ms-menu-toggle');
+    const editToggle = find('.ms-edit-toggle');
     const close = find('.ms-close');
     const prevButton = find('.ms-prev');
     const nextButton = find('.ms-next');
@@ -111,9 +113,11 @@
     const fullscreenTarget = host instanceof HTMLDialogElement ? document.documentElement : root;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const listeners = new AbortController();
+    let adjusting = false;
 
     find('.ms-heading').textContent = title;
     close.hidden = !onClose;
+    editToggle.hidden = typeof onEdit !== 'function';
     full.hidden = !fullscreenTarget.requestFullscreen || !document.fullscreenEnabled;
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
@@ -152,7 +156,7 @@
       });
     }
 
-    function refreshDeck() {
+    function refreshDeck({ final = false } = {}) {
       const previous = slides[current];
       const sourceIndex = previous?.sourceIndex ?? Math.max(0, current);
       const partIndex = previous?.partIndex ?? 0;
@@ -166,7 +170,7 @@
         (slide) => slide.sourceIndex === sourceIndex && slide.partIndex === partIndex,
       ));
       current = -1;
-      goTo(index, { animate: false });
+      goTo(index, { animate: false, final });
     }
 
     let current = -1;
@@ -345,6 +349,12 @@
       const slide = copySlide(slides[index].element);
       slide.style.width = `${width}px`;
       configure?.(slide, index);
+      if (adjusting) {
+        slide.querySelectorAll('[data-appearance-key]').forEach((element) => {
+          element.tabIndex = 0;
+          element.setAttribute('aria-label', `${element.innerText.trim().slice(0, 80) || '項目'}：調整する`);
+        });
+      }
       canvas.replaceChildren(slide);
       const textScale = fitPageContent(slide);
       fitStatus.textContent = !slide.dataset.msFontSize
@@ -429,6 +439,43 @@
     listen(level, 'change', () => setMotionLevel(level.value));
     listen(reduced, 'change', () => render(Infinity));
     listen(close, 'click', () => onClose?.());
+    listen(editToggle, 'click', () => {
+      adjusting = !adjusting;
+      root.toggleAttribute('data-ms-adjusting', adjusting);
+      editToggle.setAttribute('aria-pressed', String(adjusting));
+      editToggle.textContent = adjusting ? '調整を終了' : 'このページを調整';
+      canvas.querySelectorAll('[data-appearance-key]').forEach((element) => {
+        if (adjusting) {
+          element.tabIndex = 0;
+          element.setAttribute('aria-label', `${element.innerText.trim().slice(0, 80) || '項目'}：調整する`);
+        } else {
+          element.removeAttribute('tabindex');
+          element.removeAttribute('aria-label');
+        }
+      });
+    });
+    const openTargetEditor = (target) => {
+      onEdit(target, () => {
+        refreshDeck({ final: true });
+        stage.focus({ preventScroll: true });
+      });
+    };
+    listen(canvas, 'click', (event) => {
+      if (!adjusting || typeof onEdit !== 'function') return;
+      const target = event.target.closest('[data-appearance-key]');
+      if (!target || !canvas.contains(target)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      openTargetEditor(target);
+    });
+    listen(canvas, 'keydown', (event) => {
+      if (!adjusting || !['Enter', ' '].includes(event.key)) return;
+      const target = event.target.closest('[data-appearance-key]');
+      if (!target || !canvas.contains(target)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      openTargetEditor(target);
+    });
     listen(full, 'click', async () => {
       try {
         if (document.fullscreenElement === fullscreenTarget) await document.exitFullscreen();

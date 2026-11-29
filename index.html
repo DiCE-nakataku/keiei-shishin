@@ -12,8 +12,8 @@
 <script src="vendor/xlsx.full.min.js"></script>
 <script src="dist/formula-engine.js"></script>
 <script src="./src/workbook-state.js"></script>
-<link rel="stylesheet" href="./motion/player.css?v=1.6.5">
-<link rel="stylesheet" href="./styles.css?v=1.4.7">
+<link rel="stylesheet" href="./motion/player.css?v=1.6.6">
+<link rel="stylesheet" href="./styles.css?v=1.4.8">
 </head>
 <body>
 
@@ -114,7 +114,7 @@
                 <div class="step-num-badge">5</div>
                 <div>
                   <div class="step-text-main">発表モードでスライドを表示</div>
-                  <div class="step-text-sub">画面比率は16:9／A4横から選べます。16:9では余白と表の間隔を先に調整し、文字サイズをページごとに細かく自動調整します。ページ数はA4と同じです。スマホは左右スワイプでページ移動できます</div>
+                  <div class="step-text-sub">画面比率は16:9／A4横から選べます。発表中も「このページを調整」から文字サイズ・改行・列幅を調整でき、内容に合わせて再フィットします。ページ数はA4と同じです。スマホは左右スワイプでページ移動できます</div>
                 </div>
               </div>
               <div class="step-row">
@@ -184,6 +184,7 @@
                   <ul>
                     <li>「見た目を調整」から対象のセル・項目（行）・枠全体を選び、文字サイズを「小さく・標準・大きく」に調整できます。</li>
                     <li>改行位置も調整できますが、文字や数字そのものは変更できません。内容を直す場合はExcelを修正して読み込み直してください。</li>
+                    <li>発表モードでは「このページを調整」から表示中のセルや列を選び、文字サイズ・改行・列幅を整えられます。適用後はページに再フィットし、設定は作業ファイルに保存できます。</li>
                     <li>発表モードで使うモーションは「自動（おすすめ）・フェード・下からフェード・なし」から選べます。選んだ種類は作業ファイルに保存され、表示速度は発表モードでその都度選びます。</li>
                     <li>調整内容を後日も使う場合は、作業ファイルを保存してください。</li>
                   </ul>
@@ -281,7 +282,7 @@
   </div>
 
   <footer class="landing-footer">
-    <span>経営指針書 自動レイアウト＆PDF出力ツール <span class="app-version">v1.6.5 · 更新日 2026-11-29</span></span>
+    <span>経営指針書 自動レイアウト＆PDF出力ツール <span class="app-version">v1.6.6 · 更新日 2026-11-29</span></span>
     <span>ローカルブラウザ処理（サーバーデータ保存なし）</span>
     <span class="footer-copyright">© 2026 DiCE JAPAN株式会社</span>
   </footer>
@@ -300,7 +301,13 @@
       <option value="block">このセル・枠だけ</option>
       <option value="row">この項目（行）</option>
       <option value="box">この枠全体</option>
+      <option value="column" hidden>この列</option>
     </select>
+    <label id="appearanceColumnWidthLabel" for="appearanceColumnWidth" hidden>選択した列の幅</label>
+    <div id="appearanceColumnWidthControl" hidden>
+      <input id="appearanceColumnWidth" type="range" min="3" max="80" step="1" value="20">
+      <output id="appearanceColumnWidthValue" for="appearanceColumnWidth">20%</output>
+    </div>
     <label for="appearanceSize">文字サイズ</label>
     <select id="appearanceSize">
       <option value="small">小さく</option>
@@ -352,15 +359,15 @@
 <script src="./src/workbook-pages.js?v=1.0.1"></script>
 <script src="./src/workbook-controller.js?v=1.0.1"></script>
 <script src="./src/input-validation.js"></script>
-<script src="./src/appearance-adjustments.js?v=1.5.0"></script>
-<script src="./src/work-file.js?v=1.5.0"></script>
+<script src="./src/appearance-adjustments.js?v=1.5.1"></script>
+<script src="./src/work-file.js?v=1.5.1"></script>
 <script>
 window.configurePrintButtonVisibility();
 
 </script>
 <script src="./motion/effects.js?v=1.5.0"></script>
 <script src="./motion/presets.js"></script>
-<script src="./motion/player.js?v=1.6.5"></script>
-<script src="./motion/book.js?v=1.5.0"></script>
+<script src="./motion/player.js?v=1.6.6"></script>
+<script src="./motion/book.js?v=1.5.1"></script>
 </body>
 </html>

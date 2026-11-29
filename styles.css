@@ -1790,6 +1790,10 @@ capture css  .cat-cell {
     background: #fff;
     font: inherit;
   }
+  .appearance-dialog #appearanceColumnWidthControl { display: flex; align-items: center; gap: 12px; }
+  .appearance-dialog #appearanceColumnWidthControl[hidden] { display: none; }
+  .appearance-dialog #appearanceColumnWidth { flex: 1; min-width: 0; }
+  .appearance-dialog #appearanceColumnWidthValue { min-width: 42px; text-align: right; font-variant-numeric: tabular-nums; }
   .appearance-dialog textarea { resize: vertical; min-height: 110px; white-space: pre-wrap; }
   .appearance-dialog [role="alert"] { color: #9b1c1c; font-weight: 700; }
   .appearance-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px; }
