@@ -1421,6 +1421,7 @@ test('16:9 presentation keeps the source page count and fits each page to the se
   assert.match(motionPlayerStyles, /font-size: calc\(28pt \* var\(--ms-text-scale\)\)/);
   assert.match(motionPlayerStyles, /font-size: calc\(30pt \* var\(--ms-text-scale\)\)/);
   assert.match(motionPlayerStyles, /font-size: calc\(32pt \* var\(--ms-text-scale\)\)/);
+  assert.match(motionPlayerStyles, /\.ms-canvas > \.page\.cover-page\[data-ms-font-size\]\s*\{\s*padding: 0;\s*\}/);
   assert.match(motionPlayerStyles, /font-size: calc\(18pt \* var\(--ms-text-scale\)\)/);
   assert.match(motionPlayerStyles, /font-size: calc\(19pt \* var\(--ms-text-scale\)\)/);
   assert.match(motionPlayerStyles, /font-size: calc\(20pt \* var\(--ms-text-scale\)\)/);
@@ -1892,5 +1893,5 @@ test('action plan legend and versioned assets use the revised PDCA symbols', () 
   assert.match(html, /styles\.css\?v=1\.4\.7/);
   assert.match(stylesheet, /\.gantt-dot\s*\{[^}]*width:\s*10px[^}]*font-size:\s*5\.5pt/s);
   assert.match(stylesheet, /\.gantt-star\s*\{[^}]*font-size:\s*10pt/s);
-  assert.match(html, /v1\.6\.1 · 更新日 2026-11-28/);
+  assert.match(html, /v1\.6\.2 · 更新日 2026-11-29/);
 });

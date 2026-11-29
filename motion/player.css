@@ -94,6 +94,7 @@ dialog.ms-dialog {
   padding: calc(13mm * var(--ms-text-scale)) calc(17mm * var(--ms-text-scale))
     calc(11mm * var(--ms-text-scale));
 }
+.ms-canvas > .page.cover-page[data-ms-font-size] { padding: 0; }
 .ms-canvas > .page[data-ms-font-size="small"] .page-title,
 .ms-canvas > .page[data-ms-font-size="small"] .cover-title { font-size: calc(28pt * var(--ms-text-scale)) !important; }
 .ms-canvas > .page[data-ms-font-size="standard"] .page-title,
