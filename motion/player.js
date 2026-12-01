@@ -60,9 +60,11 @@
           <option value="wide">16:9</option>
         </select>
         <select class="ms-font-size" aria-label="16:9表示の文字サイズ" hidden>
+          <option value="tiny">文字サイズ：極小</option>
           <option value="small">文字サイズ：小</option>
           <option value="standard" selected>文字サイズ：標準</option>
           <option value="large">文字サイズ：大</option>
+          <option value="huge">文字サイズ：特大</option>
         </select>
         <select class="ms-level" aria-label="表示速度">
           <option value="fast">表示速度：速い</option>
@@ -149,7 +151,9 @@
         const page = source.element.cloneNode(true);
         page.style.width = `${isWide ? (height * 16) / 9 : a4Width}px`;
         if (isWide) {
-          page.dataset.msFontSize = size;
+          page.dataset.msFontSize = size === 'tiny' ? 'small' : size === 'huge' ? 'large' : size;
+          const presetScale = size === 'tiny' ? '0.9' : size === 'huge' ? '1.1' : '1';
+          page.style.setProperty('--ms-preset-size-scale', presetScale);
           removeBlankPresentationRows(page);
         } else delete page.dataset.msFontSize;
         return { ...source, element: page, sourceIndex, partIndex: 0 };

@@ -97,6 +97,7 @@ dialog.ms-dialog {
 }
 .ms-canvas > .page[data-ms-font-size] {
   --ms-text-scale: 1;
+  --ms-preset-size-scale: 1;
   padding: calc(13mm * var(--ms-text-scale)) calc(17mm * var(--ms-text-scale))
     calc(11mm * var(--ms-text-scale));
 }
@@ -120,21 +121,21 @@ dialog.ms-dialog {
 }
 .ms-canvas > .page[data-ms-font-size] .page-meta { white-space: nowrap; }
 .ms-canvas > .page[data-ms-font-size="small"] .page-title,
-.ms-canvas > .page[data-ms-font-size="small"] .cover-title { font-size: calc(28pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="small"] .cover-title { font-size: calc(28pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
 .ms-canvas > .page[data-ms-font-size="standard"] .page-title,
-.ms-canvas > .page[data-ms-font-size="standard"] .cover-title { font-size: calc(30pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"] .cover-title { font-size: calc(30pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
 .ms-canvas > .page[data-ms-font-size="large"] .page-title,
-.ms-canvas > .page[data-ms-font-size="large"] .cover-title { font-size: calc(32pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"] .cover-title { font-size: calc(32pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
 .ms-canvas > .page[data-ms-font-size="small"] .page-body :is(p, li, td, th, span, strong, em, small, label, div, h3, h4) {
-  font-size: calc(18pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important;
+  font-size: calc(18pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important;
   line-height: 1.2 !important;
 }
 .ms-canvas > .page[data-ms-font-size="standard"] .page-body :is(p, li, td, th, span, strong, em, small, label, div, h3, h4) {
-  font-size: calc(19pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important;
+  font-size: calc(19pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important;
   line-height: 1.2 !important;
 }
 .ms-canvas > .page[data-ms-font-size="large"] .page-body :is(p, li, td, th, span, strong, em, small, label, div, h3, h4) {
-  font-size: calc(20pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important;
+  font-size: calc(20pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important;
   line-height: 1.2 !important;
 }
 .ms-canvas > .page[data-ms-font-size] .page-body :is(p, li, td, th) {
@@ -147,12 +148,12 @@ dialog.ms-dialog {
   overflow-wrap: normal;
   word-break: normal;
 }
-.ms-canvas > .page[data-ms-font-size="small"][data-section="10 / VARIABLE P&L"] .page-body table.exec :is(td, th) { font-size: calc(12pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="standard"][data-section="10 / VARIABLE P&L"] .page-body table.exec :is(td, th) { font-size: calc(14pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="large"][data-section="10 / VARIABLE P&L"] .page-body table.exec :is(td, th) { font-size: calc(16pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="small"][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec :is(td, th) { font-size: calc(10.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="standard"][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec :is(td, th) { font-size: calc(12pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="large"][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec :is(td, th) { font-size: calc(13.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="small"][data-section="10 / VARIABLE P&L"] .page-body table.exec :is(td, th) { font-size: calc(12pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"][data-section="10 / VARIABLE P&L"] .page-body table.exec :is(td, th) { font-size: calc(14pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"][data-section="10 / VARIABLE P&L"] .page-body table.exec :is(td, th) { font-size: calc(16pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="small"][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec :is(td, th) { font-size: calc(10.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec :is(td, th) { font-size: calc(12pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec :is(td, th) { font-size: calc(13.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
 .ms-canvas > .page[data-ms-font-size][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec col:first-child { width: 36% !important; }
 .ms-canvas > .page[data-ms-font-size][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec col:nth-child(2n) { width: 10% !important; }
 .ms-canvas > .page[data-ms-font-size][data-section="12 / MID-TERM FINANCIAL PLAN"] .page-body table.exec col:nth-child(2n + 3) { width: 6% !important; }
@@ -160,12 +161,12 @@ dialog.ms-dialog {
   padding: calc(2.5px * var(--ms-text-scale)) calc(4px * var(--ms-text-scale)) !important;
   line-height: 1.05 !important;
 }
-.ms-canvas > .page[data-ms-font-size="small"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td, th) { font-size: calc(12pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="standard"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td, th) { font-size: calc(14pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="large"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td, th) { font-size: calc(16pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="small"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td.item-cell, td:nth-child(2)) { font-size: calc(10.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="standard"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td.item-cell, td:nth-child(2)) { font-size: calc(12pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="large"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td.item-cell, td:nth-child(2)) { font-size: calc(13.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="small"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td, th) { font-size: calc(12pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td, th) { font-size: calc(14pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td, th) { font-size: calc(16pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="small"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td.item-cell, td:nth-child(2)) { font-size: calc(10.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td.item-cell, td:nth-child(2)) { font-size: calc(12pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"][data-section="15 / SALES PLAN"] .page-body table.exec :is(td.item-cell, td:nth-child(2)) { font-size: calc(13.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
 .ms-canvas > .page[data-ms-font-size] .page-body table.exec th,
 .ms-canvas > .page[data-ms-font-size] .page-body table.exec td {
   padding: calc(5px * var(--ms-text-scale)) calc(6px * var(--ms-text-scale)) !important;
@@ -174,31 +175,31 @@ dialog.ms-dialog {
   padding: calc(3px * var(--ms-text-scale)) calc(3px * var(--ms-text-scale)) !important;
 }
 .ms-canvas > .page[data-ms-overflow] .page-body { overflow: auto !important; }
-.ms-canvas > .page[data-ms-font-size="small"] .page-body table.exec th { font-size: calc(16pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="standard"] .page-body table.exec th { font-size: calc(17pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="large"] .page-body table.exec th { font-size: calc(18pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="small"] .page-body table.exec th { font-size: calc(16pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"] .page-body table.exec th { font-size: calc(17pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"] .page-body table.exec th { font-size: calc(18pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
 .ms-canvas > .page[data-ms-font-size="small"] .page-body .action-week-table :is(.action-week, .action-week-cell) {
-  font-size: calc(12pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important;
+  font-size: calc(12pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important;
 }
 .ms-canvas > .page[data-ms-font-size="standard"] .page-body .action-week-table :is(.action-week, .action-week-cell) {
-  font-size: calc(13pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important;
+  font-size: calc(13pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important;
 }
 .ms-canvas > .page[data-ms-font-size="large"] .page-body .action-week-table :is(.action-week, .action-week-cell) {
-  font-size: calc(14pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important;
+  font-size: calc(14pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important;
 }
-.ms-canvas > .page[data-ms-font-size="small"] :is(.page-meta, .sec-tag, .page-footer) { font-size: calc(14pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="standard"] :is(.page-meta, .sec-tag, .page-footer) { font-size: calc(15pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="large"] :is(.page-meta, .sec-tag, .page-footer) { font-size: calc(16pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="small"] .page-header .page-title { font-size: calc(13pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="standard"] .page-header .page-title { font-size: calc(14.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="large"] .page-header .page-title { font-size: calc(16pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size] .page-header .page-meta { font-size: calc(8.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="small"][data-section="07 / CROSS SWOT"] .panel-head { font-size: calc(11.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="standard"][data-section="07 / CROSS SWOT"] .panel-head { font-size: calc(12.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="large"][data-section="07 / CROSS SWOT"] .panel-head { font-size: calc(13.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="small"][data-section="07 / CROSS SWOT"] .panel-body { font-size: calc(12pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="standard"][data-section="07 / CROSS SWOT"] .panel-body { font-size: calc(13pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
-.ms-canvas > .page[data-ms-font-size="large"][data-section="07 / CROSS SWOT"] .panel-body { font-size: calc(14pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="small"] :is(.page-meta, .sec-tag, .page-footer) { font-size: calc(14pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"] :is(.page-meta, .sec-tag, .page-footer) { font-size: calc(15pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"] :is(.page-meta, .sec-tag, .page-footer) { font-size: calc(16pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="small"] .page-header .page-title { font-size: calc(13pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"] .page-header .page-title { font-size: calc(14.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"] .page-header .page-title { font-size: calc(16pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size] .page-header .page-meta { font-size: calc(8.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="small"][data-section="07 / CROSS SWOT"] .panel-head { font-size: calc(11.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"][data-section="07 / CROSS SWOT"] .panel-head { font-size: calc(12.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"][data-section="07 / CROSS SWOT"] .panel-head { font-size: calc(13.5pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="small"][data-section="07 / CROSS SWOT"] .panel-body { font-size: calc(12pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="standard"][data-section="07 / CROSS SWOT"] .panel-body { font-size: calc(13pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
+.ms-canvas > .page[data-ms-font-size="large"][data-section="07 / CROSS SWOT"] .panel-body { font-size: calc(14pt * var(--ms-text-scale) * var(--ms-appearance-scale, 1) * var(--ms-preset-size-scale, 1)) !important; }
 .ms-canvas [data-ms-pending] { visibility: hidden !important; }
 @media print {
   .ms-player, .ms-dialog[open] { display: none !important; }

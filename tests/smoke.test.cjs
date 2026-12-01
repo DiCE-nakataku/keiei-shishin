@@ -1410,7 +1410,10 @@ test('cover and vision image controls and presenter mode remain available', () =
 
 test('16:9 presentation keeps the source page count and fits each page to the selected size', () => {
   assert.match(motionPlayerSource, /class="ms-font-size"[^>]*hidden/);
-  assert.match(motionPlayerSource, /文字サイズ：小[\s\S]*文字サイズ：標準[\s\S]*文字サイズ：大/);
+  assert.match(
+    motionPlayerSource,
+    /文字サイズ：極小[\s\S]*文字サイズ：小[\s\S]*文字サイズ：標準[\s\S]*文字サイズ：大[\s\S]*文字サイズ：特大/,
+  );
   assert.match(motionPlayerSource, /return sourceSlides\.map\(/);
   assert.match(motionPlayerSource, /function removeBlankPresentationRows\(page\)/);
   assert.match(motionPlayerSource, /const hasMeaningfulText = \[\.\.\.row\.cells\]\.some/);
@@ -1420,9 +1423,9 @@ test('16:9 presentation keeps the source page count and fits each page to the se
   assert.match(motionPlayerSource, /--ms-text-scale/);
   assert.match(motionPlayerSource, /page\.dataset\.msOverflow = 'true'/);
   assert.doesNotMatch(motionPlayerSource, /rowLimitBySize|function splitRows/);
-  assert.match(motionPlayerStyles, /font-size: calc\(28pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\)\)/);
-  assert.match(motionPlayerStyles, /font-size: calc\(30pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\)\)/);
-  assert.match(motionPlayerStyles, /font-size: calc\(32pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\)\)/);
+  assert.match(motionPlayerStyles, /font-size: calc\(28pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\) \* var\(--ms-preset-size-scale, 1\)\)/);
+  assert.match(motionPlayerStyles, /font-size: calc\(30pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\) \* var\(--ms-preset-size-scale, 1\)\)/);
+  assert.match(motionPlayerStyles, /font-size: calc\(32pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\) \* var\(--ms-preset-size-scale, 1\)\)/);
   assert.match(motionPlayerStyles, /\.ms-canvas > \.page\.cover-page\[data-ms-font-size\]\s*\{\s*padding: 0;\s*\}/);
   assert.match(motionPlayerStyles, /\.ms-canvas > \.page\[data-ms-font-size\] \.page-title\s*\{[^}]*white-space: nowrap/s);
   assert.match(motionPlayerStyles, /\.ms-canvas > \.page\[data-ms-font-size\] \.page-body table\.exec td\.num\s*\{[^}]*white-space: nowrap/s);
@@ -1434,9 +1437,9 @@ test('16:9 presentation keeps the source page count and fits each page to the se
   assert.match(motionPlayerStyles, /data-section="15 \/ SALES PLAN"[^}]*font-size: calc\(14pt/);
   assert.match(motionPlayerStyles, /data-section="15 \/ SALES PLAN"[^}]*font-size: calc\(12pt/);
   assert.match(motionPlayerStyles, /data-section="07 \/ CROSS SWOT"\] \.panel-body \{ font-size: calc\(13pt/);
-  assert.match(motionPlayerStyles, /font-size: calc\(18pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\)\)/);
-  assert.match(motionPlayerStyles, /font-size: calc\(19pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\)\)/);
-  assert.match(motionPlayerStyles, /font-size: calc\(20pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\)\)/);
+  assert.match(motionPlayerStyles, /font-size: calc\(18pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\) \* var\(--ms-preset-size-scale, 1\)\)/);
+  assert.match(motionPlayerStyles, /font-size: calc\(19pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\) \* var\(--ms-preset-size-scale, 1\)\)/);
+  assert.match(motionPlayerStyles, /font-size: calc\(20pt \* var\(--ms-text-scale\) \* var\(--ms-appearance-scale, 1\) \* var\(--ms-preset-size-scale, 1\)\)/);
 });
 
 test('cover and vision renderers preserve logo and image layout variants', () => {
@@ -1901,9 +1904,9 @@ test('action plan legend and versioned assets use the revised PDCA symbols', () 
   assert.match(planning, /gantt-star gantt-star-legend">★<\/span> 改善（A）/);
   assert.match(fs.readFileSync(path.join(root, 'src/cell-formatting.js'), 'utf8'), /text\.startsWith\('⭐'\).*text\.startsWith\('★'\)/s);
   assert.match(html, /page-planning\.js\?v=1\.4\.6/);
-  assert.match(html, /appearance-adjustments\.js\?v=1\.5\.1/);
+  assert.match(html, /appearance-adjustments\.js\?v=1\.5\.2/);
   assert.match(html, /styles\.css\?v=1\.4\.8/);
   assert.match(stylesheet, /\.gantt-dot\s*\{[^}]*width:\s*10px[^}]*font-size:\s*5\.5pt/s);
   assert.match(stylesheet, /\.gantt-star\s*\{[^}]*font-size:\s*10pt/s);
-  assert.match(html, /v1\.6\.6 · 更新日 2026-11-29/);
+  assert.match(html, /v1\.6\.7 · 更新日 2026-11-30/);
 });

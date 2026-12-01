@@ -126,7 +126,7 @@
             value &&
             typeof value === 'object' &&
             ['block', 'row', 'box', 'column'].includes(value.scope) &&
-            ['small', 'standard', 'large'].includes(value.size),
+            ['tiny', 'small', 'standard', 'large', 'huge'].includes(value.size),
         )
         .map(([key, value]) => {
           const clean = { scope: value.scope, size: value.size };

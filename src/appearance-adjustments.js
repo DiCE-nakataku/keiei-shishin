@@ -1,5 +1,5 @@
 (function (global) {
-  const factors = { small: 0.9, standard: 1, large: 1.1 };
+  const factors = { tiny: 0.8, small: 0.9, standard: 1, large: 1.1, huge: 1.2 };
   const motionEffectIds = { fade: 'G01', rise: 'G02' };
   const state = global.workbookState;
   let selectedTarget = null;
